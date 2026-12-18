@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Credible article",
+    "title": "Health ministry confirms new vaccination schedule for schools",
+    "article": "According to the official statement released by the Health Ministry, the revised vaccination schedule will begin next month in government and private schools. Public records show that the decision followed recommendations from university researchers and district medical officers. Officials said parents will receive written notices before each session.",
+    "comments": [
+      "Verified by the school circular.",
+      "This looks reliable and helpful.",
+      "Good decision if implemented properly."
+    ]
+  },
+  {
+    "name": "Suspicious viral article",
+    "title": "Breaking shocking secret cure exposed overnight",
+    "article": "BREAKING! A miracle cure has gone viral and they do not want you to know about it. Anonymous sources claim it works instantly with no evidence required. Share this shocking story before it disappears!",
+    "comments": [
+      "This looks fake.",
+      "No official source is given.",
+      "Seems like a scam and misleading rumor."
+    ]
+  },
+  {
+    "name": "AI-like article",
+    "title": "The evolving landscape of digital education",
+    "article": "Digital education plays a crucial role in the modern learning landscape. Furthermore, it is important to note that online platforms provide comprehensive opportunities for students. Moreover, this multifaceted approach can enhance accessibility, flexibility, and engagement. In conclusion, digital education underscores the importance of innovation in academic environments.",
+    "comments": [
+      "Sounds generic.",
+      "Maybe AI written.",
+      "No specific evidence."
+    ]
+  }
+]
