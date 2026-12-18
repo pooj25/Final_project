@@ -1,9 +1,16 @@
+from pathlib import Path
+
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
 
 from .schemas import PredictionRequest, PredictionResponse
 from .services.detector import MODEL_VERSION, predict_news
 from .services.media_extractor import extract_text_from_media
+
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+FRONTEND_ROOT = PROJECT_ROOT / "frontend"
 
 
 app = FastAPI(
@@ -24,6 +31,20 @@ app.add_middleware(
 @app.get("/health")
 def health() -> dict:
     return {"status": "ok", "model_version": MODEL_VERSION}
+
+
+@app.get("/", include_in_schema=False)
+def frontend() -> FileResponse:
+    return FileResponse(FRONTEND_ROOT / "index.html")
+
+
+@app.get("/src/{file_path:path}", include_in_schema=False)
+def frontend_asset(file_path: str) -> FileResponse:
+    asset = (FRONTEND_ROOT / "src" / file_path).resolve()
+    src_root = (FRONTEND_ROOT / "src").resolve()
+    if src_root not in asset.parents or not asset.is_file():
+        raise HTTPException(status_code=404, detail="Frontend asset not found")
+    return FileResponse(asset)
 
 
 @app.post("/predict", response_model=PredictionResponse)
