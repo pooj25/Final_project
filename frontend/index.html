@@ -1,16 +1,45 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Enhanced Fake News Detection</title>
-    <link rel="stylesheet" href="./src/styles.css" />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
-    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
-    <script crossorigin src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-    <script type="text/babel" data-presets="react" src="./src/app.jsx"></script>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enhanced Fake News Detection</title>
+  <style>
+    :root { font-family: Inter, Arial, sans-serif; color: #172033; background: #eef4fb; }
+    * { box-sizing: border-box; } body { margin: 0; min-height: 100vh; background: linear-gradient(135deg, #eef4fb, #f8fbff); }
+    .shell { max-width: 1120px; margin: 0 auto; padding: 28px 18px 56px; } header { display: flex; justify-content: space-between; align-items: center; gap: 18px; margin-bottom: 22px; }
+    h1 { margin: 0; color: #1769d1; font-size: clamp(25px, 4vw, 38px); } .subtitle { color: #64748b; margin: 7px 0 0; }
+    .badge { color: #1769d1; background: #dbeafe; padding: 9px 13px; border-radius: 20px; font-size: 13px; font-weight: 700; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; } .panel { background: #fff; border: 1px solid #dbe5f0; border-radius: 14px; padding: 22px; box-shadow: 0 8px 28px #274c7712; }
+    h2, h3 { margin-top: 0; } label { display: block; font-weight: 700; color: #334155; margin: 16px 0; }
+    input[type=text], textarea, input[type=file] { display: block; width: 100%; margin-top: 8px; border: 1px solid #cbd5e1; border-radius: 9px; padding: 12px; font: inherit; color: #172033; background: #f8fafc; }
+    textarea { min-height: 145px; resize: vertical; } .comments { min-height: 90px; }
+    .button { width: 100%; border: 0; border-radius: 9px; padding: 14px; font-size: 16px; font-weight: 800; cursor: pointer; color: #fff; background: linear-gradient(90deg, #2563eb, #06b6d4); }
+    .button:disabled { opacity: .6; cursor: wait; } .hint { display: block; margin-top: 7px; color: #64748b; font-size: 12px; font-weight: 400; }
+    .empty { color: #64748b; padding: 38px 4px; line-height: 1.6; } .metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .metric { padding: 15px; border-radius: 10px; background: #f8fafc; border: 1px solid #e2e8f0; } .metric span { display: block; color: #64748b; font-size: 13px; }
+    .metric strong { display: block; margin-top: 5px; font-size: 21px; } .success { color: #047857; } .danger { color: #dc2626; } .warning { color: #a16207; }
+    .bar { height: 7px; border-radius: 8px; background: #e2e8f0; margin-top: 10px; overflow: hidden; } .bar i { display: block; height: 100%; background: #2563eb; }
+    .explain { margin-top: 18px; padding: 15px; border-radius: 10px; background: #f8fafc; } li { margin: 8px 0; color: #475569; }
+    .error { color: #b91c1c; background: #fef2f2; border: 1px solid #fecaca; padding: 12px; border-radius: 8px; }
+    @media (max-width: 760px) { header { align-items: flex-start; flex-direction: column; } .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header><div><h1>Enhanced Fake News Detection</h1><p class="subtitle">Multilingual text, image and video news analysis</p></div><div class="badge">DeBERTa-v3 + Sentiment + AI-Origin</div></header>
+    <div class="grid">
+      <section class="panel">
+        <h2>News Input</h2>
+        <label>Headline<input id="title" type="text" placeholder="Enter article headline"></label>
+        <label>Article text<textarea id="article" placeholder="Paste English, Tamil, Hindi, Malayalam, Kannada or other news text"></textarea></label>
+        <label>User comments<textarea id="comments" class="comments" placeholder="One comment per line (optional)"></textarea></label>
+        <label>Image or video<input id="media" type="file" accept="image/*,video/*"><small class="hint">OCR reads visible text from images and sampled video frames.</small></label>
+        <button id="analyze" class="button">Analyze News</button><p id="error" class="error" hidden></p>
+      </section>
+      <section class="panel"><h2>Prediction Output</h2><div id="output" class="empty">Submit text or upload an image/video to view Fake/Real, Human/AI, confidence, and sentiment results.</div></section>
+    </div>
+  </main>
+  <script src="/src/app.js"></script>
+</body>
 </html>
